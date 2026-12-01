@@ -1,0 +1,12 @@
+---
+// Toont een tekst uit praktijk.json en maakt van {email} en {telefoon} klikbare links.
+import praktijk from '../data/praktijk.json';
+interface Props { tekst: string }
+const { tekst } = Astro.props;
+const delen = tekst.split(/(\{email\}|\{telefoon\})/);
+---
+{delen.map((deel) =>
+  deel === '{email}' ? <a href={`mailto:${praktijk.email}`}>{praktijk.email}</a>
+  : deel === '{telefoon}' ? <a href={`tel:${praktijk.telefoonLink}`}>{praktijk.telefoon}</a>
+  : deel
+)}

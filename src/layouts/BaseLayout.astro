@@ -1,0 +1,44 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
+import '@fontsource/jost/latin-400.css';
+import '@fontsource/jost/latin-500.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import NieuwePatienten from '../components/NieuwePatienten.astro';
+import Footer from '../components/Footer.astro';
+import praktijk from '../data/praktijk.json';
+
+interface Props {
+  titel?: string;
+  beschrijving?: string;
+}
+const { titel, beschrijving = `Huisartsenpraktijk ${praktijk.naam} in ${praktijk.gemeente}. Openingsuren, afspraken, team en praktische info.` } = Astro.props;
+const volledigeTitel = titel ? `${titel} · ${praktijk.naam}` : `${praktijk.naam} · Huisartsenpraktijk ${praktijk.gemeente}`;
+const canoniek = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{volledigeTitel}</title>
+    <meta name="description" content={beschrijving} />
+    <link rel="canonical" href={canoniek} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#F6F3EF" />
+    <meta property="og:title" content={volledigeTitel} />
+    <meta property="og:description" content={beschrijving} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_BE" />
+  </head>
+  <body>
+    <a class="skiplink" href="#inhoud">Naar de inhoud</a>
+    <Header />
+    <NieuwePatienten />
+    <main id="inhoud">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

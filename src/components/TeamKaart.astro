@@ -1,0 +1,35 @@
+---
+import { paginaUrl, type Teamlid } from '../lib/team';
+interface Props {
+  lid: Teamlid;
+  uitgebreid?: boolean;
+}
+const { lid, uitgebreid = false } = Astro.props;
+const url = paginaUrl(lid);
+---
+<article class={`lid ${url ? 'lid--link' : ''}`}>
+  {lid.foto
+    ? <img src={lid.foto} alt="" class="lid__foto" width="132" height="132" loading="lazy" />
+    : <div class="lid__foto lid__foto--leeg" aria-hidden="true"></div>}
+  <h3>{url ? <a href={url} class="lid__naam">{lid.naam}</a> : lid.naam}</h3>
+  <p class="lid__functie">{lid.functie}</p>
+  {uitgebreid && lid.over && <p class="lid__over">{lid.over}</p>}
+  {url && <p class="lid__meer" aria-hidden="true">Meer over {lid.naam.replace(/^Dr\.?\s+/i, '').split(' ')[0]}</p>}
+</article>
+
+<style>
+  .lid { position: relative; background: var(--kleur-wit); border-radius: var(--radius-kaart); padding: 28px; text-align: center; display: flex; flex-direction: column; }
+  .lid__foto { width: 132px; height: 132px; margin: 0 auto 20px; border-radius: 50%; object-fit: cover; }
+  .lid__foto--leeg { background: var(--kleur-vlak); }
+  .lid h3 { font-size: 1.375rem; }
+  .lid__naam { text-decoration: none; color: inherit; }
+  /* De hele kaart is klikbaar via de link op de naam */
+  .lid__naam::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-kaart); }
+  .lid--link { transition: box-shadow 0.15s ease; }
+  .lid--link:hover { box-shadow: 0 0 0 1.5px var(--kleur-primair); }
+  .lid--link:focus-within { box-shadow: 0 0 0 3px var(--kleur-primair); }
+  .lid__naam:focus-visible { outline: none; }
+  .lid__functie { margin: 6px 0 0; color: var(--kleur-label); font-size: 0.9375rem; }
+  .lid__over { margin: 16px 0 0; text-align: left; }
+  .lid__meer { margin: auto 0 0; padding-top: 16px; font-weight: 500; color: var(--kleur-primair); text-decoration: underline; text-underline-offset: 3px; font-size: 0.9375rem; }
+</style>

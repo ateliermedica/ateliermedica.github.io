@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Aanbod from '../components/Aanbod.astro';
+import Wachtdienst from '../components/Wachtdienst.astro';
+---
+<BaseLayout titel="Over ons" beschrijving="Atelier Medica is een huisartsenpraktijk in Lummen met drie huisartsen. Persoonlijke, kwalitatieve en wetenschappelijk onderbouwde zorg.">
+  <section class="paginakop">
+    <div class="container">
+      <h1>Over ons</h1>
+      <p>Wij zijn een team van drie gemotiveerde huisartsen en een secretaresse, die samen geloven in kwalitatieve, wetenschappelijk onderbouwde en persoonlijke zorg.</p>
+    </div>
+  </section>
+
+  <section class="sectie">
+    <div class="container visie">
+      <div class="tekst">
+        <h2>De patiënt centraal</h2>
+        <p>Bij ons staat de patiënt centraal. Van jonge kinderen tot ouderen, van een acute klacht tot de opvolging van een chronische aandoening: iedereen is welkom.</p>
+        <p>We vinden het belangrijk om niet alleen naar een ziekte of klacht te kijken, maar naar de persoon achter de patiënt. Een goede arts-patiëntrelatie, tijd nemen om te luisteren en samen zoeken naar de meest passende zorg vormen voor ons de basis van een fijne huisartsenpraktijk.</p>
+
+        <h2>Samen als team</h2>
+        <p>Als team werken we nauw samen en overleggen we waar nodig. Die verbondenheid vinden we belangrijk, zowel in onze zorg voor patiënten als in de samenwerking onderling. Vertrouwen, respect en een warme sfeer staan voor ons centraal.</p>
+        <p><a href="/team/">Maak kennis met het team</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie sectie--zacht">
+    <div class="container">
+      <Aanbod />
+    </div>
+  </section>
+
+  <Wachtdienst />
+</BaseLayout>
+
+<style>
+  .visie .tekst h2:first-child { margin-top: 0; }
+</style>

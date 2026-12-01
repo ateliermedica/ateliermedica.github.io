@@ -1,0 +1,11 @@
+---
+interface Props { grootte?: number }
+const { grootte = 40 } = Astro.props;
+---
+<svg width={grootte} height={Math.round(grootte * 1.17)} viewBox="0 0 120 140" aria-hidden="true">
+  <path d="M34 12 C34 40 40 52 52 58 M70 12 C70 40 64 52 52 58 M52 58 C52 90 30 98 30 116 C30 134 62 136 76 120 C86 110 92 102 92 90" fill="none" stroke="var(--kleur-primair)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="34" cy="10" r="5" fill="var(--kleur-primair)" />
+  <circle cx="70" cy="10" r="5" fill="var(--kleur-primair)" />
+  <circle cx="92" cy="74" r="16" fill="none" stroke="var(--kleur-primair)" stroke-width="2" />
+  <path d="M92 61 C101 63 105 70 104 77 C103 85 96 88 90 87 C83 86 79 80 80 73 C81 66 86 60 92 61 Z" fill="var(--kleur-accent)" />
+</svg>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import team from '../../data/team.json';
+import praktijk from '../../data/praktijk.json';
+import LinkTekst from '../../components/LinkTekst.astro';
+import { slug, heeftPagina } from '../../lib/team';
+import { heeftAgenda, heeftTelefoon, telefoonVanafTekst } from '../../lib/contact';
+
+export function getStaticPaths() {
+  return team.filter(heeftPagina).map((lid) => ({ params: { slug: slug(lid) }, props: { lid } }));
+}
+const { lid } = Astro.props;
+---
+<BaseLayout titel={lid.naam} beschrijving={`${lid.naam}, ${lid.functie.toLowerCase()} bij ${praktijk.naam} in ${praktijk.gemeente}.`}>
+  <section class="paginakop">
+    <div class="container profiel__kop">
+      {lid.foto
+        ? <img src={lid.foto} alt={`Foto van ${lid.naam}`} class="profiel__foto" width="220" height="220" />
+        : <div class="profiel__foto profiel__foto--leeg" aria-hidden="true"></div>}
+      <div>
+        <p class="profiel__terug"><a href="/team/">Ons team</a></p>
+        <h1>{lid.naam}</h1>
+        <p>{lid.functie}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie">
+    <div class="container profiel">
+      <div class="tekst profiel__tekst">
+        {lid.bio.length > 0
+          ? lid.bio.map((alinea) => <p>{alinea}</p>)
+          : lid.over && <p>{lid.over}</p>}
+
+        {lid.aandachtsgebieden.length > 0 && (
+          <>
+            <h2>Aandachtsgebieden</h2>
+            <ul>
+              {lid.aandachtsgebieden.map((a) => <li>{a}</li>)}
+            </ul>
+          </>
+        )}
+      </div>
+
+      <aside class="kaart profiel__info" aria-label="Gegevens">
+        {lid.conventie && (
+          <dl>
+            <dt>Conventie</dt>
+            <dd>{lid.conventie}</dd>
+          </dl>
+        )}
+        {heeftAgenda && <a href={praktijk.afspraakUrl} class="knop knop--vol">Afspraak maken</a>}
+        {heeftTelefoon && <p class="profiel__bel">{heeftAgenda ? 'of bel' : 'Bel'} <a href={`tel:${praktijk.telefoonLink}`}>{praktijk.telefoon}</a></p>}
+        {!heeftTelefoon && <p class="profiel__binnenkort">Telefonisch bereikbaar {telefoonVanafTekst} op {praktijk.telefoon}.</p>}
+        {!heeftAgenda && <p class="profiel__binnenkort"><LinkTekst tekst={praktijk.afspraakBinnenkortTekst} /></p>}
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .profiel__kop { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; }
+  .profiel__foto { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; flex: none; }
+  .profiel__foto--leeg { background: var(--kleur-vlak); }
+  .profiel__terug { margin: 0 0 8px !important; font-size: 0.9375rem !important; }
+  .profiel { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 64px; }
+  .profiel__tekst { flex: 2 1 420px; min-width: 0; }
+  .profiel__info { flex: 1 1 260px; min-width: 0; gap: 0; }
+  .profiel__info dl { margin: 0 0 24px; }
+  .profiel__info dt { font-size: 0.875rem; color: var(--kleur-label); }
+  .profiel__info dd { margin: 0 0 12px; }
+  .profiel__info .knop { justify-content: center; }
+  .profiel__bel { margin: 12px 0 0 !important; text-align: center; font-size: 0.9375rem; }
+  .profiel__binnenkort { margin: 0 0 12px !important; }
+  @media (max-width: 600px) { .profiel__foto { width: 160px; height: 160px; } }
+</style>

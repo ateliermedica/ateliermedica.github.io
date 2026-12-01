@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gepubliceerdNieuws } from '../../lib/praktijkinfo';
+import { leesbaar } from '../../lib/datum';
+
+export async function getStaticPaths() {
+  const berichten = await gepubliceerdNieuws();
+  return berichten.map((bericht) => ({ params: { id: bericht.id }, props: { bericht } }));
+}
+const { bericht } = Astro.props;
+const { Content } = await render(bericht);
+---
+<BaseLayout titel={bericht.data.titel} beschrijving={bericht.data.samenvatting}>
+  <section class="paginakop">
+    <div class="container">
+      <p class="datum"><time datetime={bericht.data.datum.toISOString().slice(0, 10)}>{leesbaar(bericht.data.datum)}</time></p>
+      <h1>{bericht.data.titel}</h1>
+    </div>
+  </section>
+  <section class="sectie">
+    <div class="container">
+      <div class="tekst"><Content /></div>
+      <p><a href="/nieuws/">Terug naar alle berichten</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .datum { margin: 0 0 12px; color: var(--kleur-label); }
+</style>

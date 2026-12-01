@@ -1,0 +1,26 @@
+---
+import { leesbaar } from '../lib/datum';
+interface Props { berichten: { id: string; data: { titel: string; datum: Date; samenvatting: string } }[] }
+const { berichten } = Astro.props;
+---
+{berichten.length === 0
+  ? <p>Er zijn op dit moment geen nieuwsberichten.</p>
+  : (
+    <div class="raster">
+      {berichten.map((b) => (
+        <a href={`/nieuws/${b.id}/`} class="bericht">
+          <time datetime={b.data.datum.toISOString().slice(0, 10)}>{leesbaar(b.data.datum)}</time>
+          <h3>{b.data.titel}</h3>
+          <p>{b.data.samenvatting}</p>
+        </a>
+      ))}
+    </div>
+  )}
+
+<style>
+  .bericht { display: block; text-decoration: none; color: var(--kleur-tekst); border-top: 1.5px solid var(--kleur-primair); padding-top: 22px; }
+  .bericht time { font-size: 0.875rem; color: var(--kleur-label); }
+  .bericht h3 { margin: 8px 0 10px; font-size: 1.4375rem; line-height: 1.25; }
+  .bericht p { margin: 0; }
+  .bericht:hover h3 { text-decoration: underline; }
+</style>

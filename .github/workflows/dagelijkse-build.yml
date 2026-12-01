@@ -1,0 +1,57 @@
+name: Website bouwen en publiceren
+
+# Bouwt de site en zet ze op GitHub Pages:
+# - bij elke push naar main
+# - elke nacht (voor datumafhankelijke zaken: nieuwsberichten, openingsdatum, telefoonVanaf)
+# - met de hand via het tabblad Actions ("Run workflow")
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "5 4 * * *"   # 04:05 UTC = 05:05 (winter) of 06:05 (zomer) Belgische tijd
+  workflow_dispatch:
+
+# Minimale rechten: code lezen en publiceren naar Pages, verder niets.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v5
+
+      - name: Node installeren (versie uit .nvmrc)
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Afhankelijkheden installeren
+        run: npm ci
+
+      - name: Site bouwen
+        run: npm run build
+
+      - name: Gebouwde site klaarzetten voor Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publiceren naar GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

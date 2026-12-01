@@ -1,0 +1,41 @@
+---
+import praktijk from '../data/praktijk.json';
+import { heeftTelefoon, telefoonVanafTekst } from '../lib/contact';
+const jaar = new Date().getFullYear();
+---
+<footer class="voet">
+  <div class="container voet__inhoud">
+    <div>
+      <p class="voet__naam">Atelier <span class="cursief">Medica</span></p>
+      <p class="voet__adres">
+        {praktijk.straat}, {praktijk.postcode} {praktijk.gemeente}<br />
+        {heeftTelefoon
+          ? <>Tel. <a href={`tel:${praktijk.telefoonLink}`}>{praktijk.telefoon}</a></>
+          : <>Tel. {praktijk.telefoon} ({telefoonVanafTekst})</>}<br />
+        E-mail: <a href={`mailto:${praktijk.email}`}>{praktijk.email}</a>
+      </p>
+    </div>
+    <nav aria-label="Voettekst" class="voet__menu">
+      <a href="/over-ons/">Over ons</a>
+      <a href="/praktische-info/">Praktische info</a>
+      <a href="/afspraken/">Afspraken en huisbezoeken</a>
+      <a href="/team/">Team</a>
+      <a href="/nieuws/">Nieuws</a>
+    </nav>
+  </div>
+  <div class="container voet__onder">
+    <span>© {jaar} {praktijk.naam} · Huisartsenpraktijk</span>
+    <a href="/privacy/" class="voet__privacy">Privacyverklaring</a>
+  </div>
+</footer>
+
+<style>
+  .voet { background: var(--kleur-achtergrond); }
+  .voet__inhoud { padding-block: 56px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 48px; }
+  .voet__naam { margin: 0; font-family: var(--font-titel); font-size: 1.5rem; color: var(--kleur-primair); }
+  .voet__adres { margin: 12px 0 0; color: var(--kleur-tekst-zacht); font-size: 0.9375rem; }
+  .voet__menu { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 0.9375rem; align-items: flex-start; }
+  .voet__onder { padding-block: 18px 32px; border-top: 1px solid var(--kleur-lijn); font-size: 0.875rem; color: var(--kleur-label); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  .voet__privacy { color: var(--kleur-label); }
+  .voet__privacy:hover { color: var(--kleur-primair); }
+</style>

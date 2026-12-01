@@ -1,0 +1,119 @@
+/* ================================================================
+   HUISSTIJL — pas kleuren, lettertypes en afrondingen hier aan.
+   ================================================================ */
+:root {
+  --kleur-primair: #4A1824;        /* bordeaux: titels, knoppen, wachtdienstblok */
+  --kleur-primair-donker: #2E0E15;  /* hover op links */
+  --kleur-accent: #C98A96;          /* oudroze: enkel in het logo */
+  --kleur-achtergrond: #F6F3EF;     /* header, hero, kaarten, footer */
+  --kleur-vlak: #ECE6DF;            /* meldingsbalk, fotovlakken */
+  --kleur-wit: #FFFFFF;
+  --kleur-tekst: #26201E;
+  --kleur-tekst-zacht: #4A4441;
+  --kleur-label: #625A55;
+  --kleur-lijn: #E3DCD4;
+  --kleur-open: #3F7A55;            /* bolletje "vandaag open" */
+  --kleur-gesloten: #A33A3A;        /* bolletje "vandaag gesloten" */
+  --kleur-beperkt: #D08A24;         /* bolletje "huisbezoeken, enkel dringend bereikbaar" */
+  --kleur-welkom: #A4563E;          /* terracotta: balk "wij nemen nieuwe patiënten aan" */
+  --kleur-welkom-donker: #7E3E2B;   /* tekst op de witte knop in die balk */
+
+  --font-titel: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-tekst: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  --radius-kaart: 24px;
+  --radius-knop: 999px;
+  --breedte: 1180px;
+  --sectie-ruimte: clamp(56px, 8vw, 88px);
+}
+
+/* ================================================================
+   BASIS
+   ================================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-tekst);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--kleur-tekst);
+  background: var(--kleur-wit);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--kleur-primair); text-underline-offset: 3px; }
+a:hover { color: var(--kleur-primair-donker); }
+:focus-visible { outline: 3px solid var(--kleur-primair); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 {
+  font-family: var(--font-titel);
+  font-weight: 400;
+  color: var(--kleur-primair);
+  margin: 0;
+  line-height: 1.15;
+}
+.cursief { font-style: italic; font-weight: 300; }
+.container { max-width: var(--breedte); margin: 0 auto; padding-inline: 24px; }
+.sectie { padding-block: var(--sectie-ruimte); }
+.sectie--zacht { background: var(--kleur-achtergrond); }
+.visueel-verborgen {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.skiplink {
+  position: absolute; left: 16px; top: -60px; z-index: 10;
+  background: var(--kleur-wit); padding: 10px 16px; border-radius: 8px;
+}
+.skiplink:focus { top: 16px; }
+
+/* Knoppen */
+.knop {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 0 28px;
+  border-radius: var(--radius-knop);
+  font-weight: 500; font-size: 1.0625rem; text-decoration: none;
+  border: 1.5px solid var(--kleur-primair);
+}
+.knop--vol { background: var(--kleur-primair); color: var(--kleur-wit); }
+.knop--vol:hover { background: var(--kleur-primair-donker); color: var(--kleur-wit); }
+.knop--rand { color: var(--kleur-primair); background: transparent; }
+.knop--rand:hover { background: var(--kleur-wit); }
+.knop--klein { min-height: 44px; padding: 0 22px; font-size: 1rem; }
+
+/* Sectiekop met link rechts */
+.sectiekop {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 16px 32px; margin-bottom: 40px;
+}
+.sectiekop__label { margin: 0 0 10px; font-size: 0.8125rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--kleur-label); }
+.sectiekop h2, .paginakop h1 { font-size: clamp(2rem, 3.5vw, 2.6rem); }
+.sectiekop a { font-weight: 500; }
+
+/* Paginakop voor subpagina's */
+.paginakop { background: var(--kleur-achtergrond); padding-block: clamp(48px, 7vw, 72px); }
+.paginakop p { margin: 16px 0 0; max-width: 40rem; color: var(--kleur-tekst-zacht); font-size: 1.1875rem; }
+
+/* Kaarten */
+.raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; }
+.kaart {
+  background: var(--kleur-achtergrond); border-radius: var(--radius-kaart); padding: 32px;
+  display: flex; flex-direction: column;
+}
+.kaart h2, .kaart h3 { font-size: 1.625rem; margin-bottom: 18px; }
+.kaart p { margin: 0 0 14px; }
+.kaart__link { margin-top: auto; padding-top: 8px; font-weight: 500; }
+
+/* Openingsuren-tabel */
+.uren { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; font-size: 1rem; margin: 0; }
+.uren dt { color: var(--kleur-label); }
+.uren dd { margin: 0; }
+.uren__vandaag { font-weight: 500; }
+
+/* Lopende tekst (nieuws, privacy) */
+.tekst { max-width: 42rem; }
+.tekst h2 { font-size: 1.75rem; margin: 2em 0 0.5em; }
+.tekst h3 { font-size: 1.375rem; margin: 1.6em 0 0.4em; }
+.tekst p, .tekst ul, .tekst ol { margin: 0 0 1em; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}

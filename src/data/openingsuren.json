@@ -1,0 +1,13 @@
+{
+  "dagen": [
+    { "dag": "Maandag",   "uren": ["08:00 – 12:00", "16:00 – 18:00"] },
+    { "dag": "Dinsdag",   "uren": ["08:00 – 12:00", "16:00 – 18:00"] },
+    { "dag": "Woensdag",  "uren": ["08:00 – 12:00", "16:00 – 18:00"] },
+    { "dag": "Donderdag", "uren": ["08:00 – 12:00", "16:00 – 18:00"] },
+    { "dag": "Vrijdag",   "uren": ["08:00 – 12:00", "16:00 – 18:00"] },
+    { "dag": "Zaterdag",  "uren": [] },
+    { "dag": "Zondag",    "uren": [] }
+  ],
+  "opmerking": "Consultaties enkel op afspraak.",
+  "middagTekst": "Tussen 12:00 en 16:00 zijn we enkel telefonisch bereikbaar voor dringende gevallen: {telefoon}."
+}

@@ -1,0 +1,52 @@
+---
+import Logo from './Logo.astro';
+import praktijk from '../data/praktijk.json';
+import { heeftAgenda } from '../lib/contact';
+
+const menu = [
+  { label: 'Over ons', href: '/over-ons/' },
+  { label: 'Team', href: '/team/' },
+  { label: 'Praktische info', href: '/praktische-info/' },
+  { label: 'Afspraken', href: '/afspraken/' },
+  { label: 'Nieuws', href: '/nieuws/' },
+];
+const huidig = Astro.url.pathname;
+---
+<div class="noodbalk">
+  <div class="container noodbalk__inhoud">
+    <span>Buiten de openingsuren: <a href="tel:1733">wachtdienst 1733</a></span>
+    <span>Levensbedreigend: <a href="tel:112">bel 112</a></span>
+  </div>
+</div>
+<header class="kop">
+  <div class="container kop__inhoud">
+    <a href="/" class="merk" aria-label={`${praktijk.naam}, naar de startpagina`}>
+      <Logo />
+      <span class="merk__tekst">
+        <span class="merk__naam">Atelier <span class="cursief">Medica</span></span>
+        <span class="merk__sub">Huisartsenpraktijk</span>
+      </span>
+    </a>
+    <nav aria-label="Hoofdmenu" class="menu">
+      {menu.map((item) => (
+        <a href={item.href} aria-current={huidig.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+      ))}
+      {heeftAgenda && <a href={praktijk.afspraakUrl} class="knop knop--vol knop--klein">Afspraak maken</a>}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .noodbalk { background: var(--kleur-primair); color: var(--kleur-wit); font-size: 0.9375rem; }
+  .noodbalk__inhoud { padding-block: 10px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: center; }
+  .noodbalk a { color: var(--kleur-wit); font-weight: 500; }
+  .kop { background: var(--kleur-achtergrond); }
+  .kop__inhoud { padding-block: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+  .merk { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .merk__tekst { display: flex; flex-direction: column; line-height: 1.1; }
+  .merk__naam { font-family: var(--font-titel); font-size: 1.625rem; color: var(--kleur-primair); letter-spacing: -0.3px; }
+  .merk__sub { font-size: 0.625rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--kleur-label); margin-top: 4px; }
+  .menu { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 1rem; }
+  .menu a:not(.knop) { text-decoration: none; padding-block: 10px; }
+  .menu a:not(.knop):hover, .menu a[aria-current='page'] { text-decoration: underline; }
+</style>

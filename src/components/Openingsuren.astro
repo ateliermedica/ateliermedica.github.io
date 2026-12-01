@@ -1,0 +1,68 @@
+---
+import openingsuren from '../data/openingsuren.json';
+import LinkTekst from './LinkTekst.astro';
+import { weekdagIndex } from '../lib/datum';
+import { heeftTelefoon } from '../lib/contact';
+
+// Opeenvolgende dagen met dezelfde uren worden automatisch samengevoegd,
+// bv. "Maandag tot vrijdag". Wijkt één dag af, dan krijgt die vanzelf een eigen regel.
+type Groep = { van: number; tot: number; uren: string[] };
+const groepen: Groep[] = [];
+openingsuren.dagen.forEach((d, i) => {
+  const vorige = groepen.at(-1);
+  if (vorige && vorige.uren.join('|') === d.uren.join('|')) vorige.tot = i;
+  else groepen.push({ van: i, tot: i, uren: d.uren });
+});
+
+const naam = (i: number) => openingsuren.dagen[i].dag;
+const label = (g: Groep) =>
+  g.van === g.tot ? naam(g.van)
+  : g.tot === g.van + 1 ? `${naam(g.van)} en ${naam(g.tot).toLowerCase()}`
+  : `${naam(g.van)} tot ${naam(g.tot).toLowerCase()}`;
+
+const vandaag = weekdagIndex();
+
+// Weergave: van het begin van het eerste blok tot het einde van het laatste blok,
+// bv. ["08:00 – 12:00", "16:00 – 18:00"] wordt "08:00 – 18:00".
+// De afzonderlijke blokken blijven gebruikt voor het statuslabel (huisbezoeken tussenin).
+const doorlopend = (uren: string[]) => {
+  const begin = uren[0].split(/[–-]/)[0].trim();
+  const einde = uren[uren.length - 1].split(/[–-]/).at(-1)!.trim();
+  return `${begin} – ${einde}`;
+};
+---
+<dl class="uren">
+  {groepen.map((g) => {
+    const isVandaag = vandaag >= g.van && vandaag <= g.tot;
+    return (
+      <>
+        <dt class={isVandaag ? 'uren__vandaag' : undefined}>
+          {label(g)}
+          {isVandaag && <span class="uren__badge">Vandaag</span>}
+        </dt>
+        <dd class={isVandaag ? 'uren__vandaag' : undefined}>
+          {g.uren.length > 0
+            ? <span class="uren__blok">{doorlopend(g.uren)}</span>
+            : <span class="uren__blok">Gesloten · wachtdienst 1733</span>}
+        </dd>
+      </>
+    );
+  })}
+</dl>
+{openingsuren.opmerking && <p class="uren-opmerking">{openingsuren.opmerking}</p>}
+{heeftTelefoon && openingsuren.middagTekst && <p class="uren-opmerking"><LinkTekst tekst={openingsuren.middagTekst} /></p>}
+
+<style>
+  .uren { display: block; }
+  .uren dt { font-size: 0.9375rem; display: flex; align-items: center; gap: 10px; }
+  .uren .uren__vandaag { font-weight: 400; }
+  .uren dt.uren__vandaag { color: var(--kleur-tekst); }
+  .uren__badge {
+    font-size: 0.75rem; font-weight: 500; line-height: 1;
+    padding: 5px 10px; border-radius: var(--radius-knop);
+    background: var(--kleur-primair); color: var(--kleur-wit);
+  }
+  .uren dd { margin: 2px 0 16px; display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 1.125rem; }
+  .uren__blok { white-space: nowrap; }
+  .uren-opmerking { margin: 4px 0 0; font-size: 0.9375rem; color: var(--kleur-tekst-zacht); }
+</style>

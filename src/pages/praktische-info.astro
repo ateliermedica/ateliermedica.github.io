@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Openingsuren from '../components/Openingsuren.astro';
+import Wachtdienst from '../components/Wachtdienst.astro';
+import LinkTekst from '../components/LinkTekst.astro';
+import AfspraakTekst from '../components/AfspraakTekst.astro';
+import praktijk from '../data/praktijk.json';
+import { heeftAgenda } from '../lib/contact';
+---
+<BaseLayout titel="Praktische info" beschrijving="Openingsuren, afspraken, huisbezoeken en adres van Atelier Medica.">
+  <section class="paginakop">
+    <div class="container">
+      <h1>Praktische info</h1>
+      <p>Alles wat u moet weten voor uw bezoek aan de praktijk.</p>
+    </div>
+  </section>
+
+  <section class="sectie">
+    <div class="container raster">
+      <div class="kaart">
+        <h2>Openingsuren</h2>
+        <Openingsuren />
+      </div>
+      <div class="kaart">
+        <h2>Afspraak en huisbezoek</h2>
+        <AfspraakTekst />
+        <p><a href="/afspraken/">Hoe werken afspraken en huisbezoeken?</a></p>
+        {heeftAgenda && <a href={praktijk.afspraakUrl} class="kaart__link">Naar online afspraken</a>}
+      </div>
+      <div class="kaart">
+        <h2>Adres en bereikbaarheid</h2>
+        <p>{praktijk.straat}<br />{praktijk.postcode} {praktijk.gemeente}</p>
+        <p>{praktijk.bereikbaarheid}</p>
+        <a href={praktijk.routeUrl} class="kaart__link">Routebeschrijving</a>
+      </div>
+      <div class="kaart" id="nieuwe-patienten">
+        <h2>Nieuwe patiënten</h2>
+        {praktijk.nieuwePatienten
+          ? <p><LinkTekst tekst={praktijk.nieuwePatientenTekst} /></p>
+          : <p><LinkTekst tekst={praktijk.patientenstopTekst} /></p>}
+      </div>
+    </div>
+  </section>
+
+  <Wachtdienst />
+</BaseLayout>

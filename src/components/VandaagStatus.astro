@@ -1,0 +1,169 @@
+---
+// Toont of de praktijk nu open is. De tekst bij het bouwen is een startwaarde;
+// het scriptje hieronder berekent in de browser de juiste status op dit moment
+// (Belgische tijd) en ververst die elke minuut.
+import openingsuren from '../data/openingsuren.json';
+import praktijk from '../data/praktijk.json';
+import { urenVandaag } from '../lib/praktijkinfo';
+import { vandaagISO, leesbaar } from '../lib/datum';
+import { heeftTelefoon } from '../lib/contact';
+
+const uren = urenVandaag();
+const dagen = openingsuren.dagen.map((d) => d.uren);
+const dagnamen = openingsuren.dagen.map((d) => d.dag.toLowerCase());
+const telefoon = praktijk.telefoon;
+const telefoonLink = praktijk.telefoonLink;
+
+// Voor de openingsdatum (praktijk.json) toont het label "Open vanaf maandag 4 januari 2027".
+// Laat "openingsdatum" leeg ("") om dit uit te schakelen.
+const openingsdatum = praktijk.openingsdatum || '';
+const openingWeekdag = openingsdatum
+  ? new Intl.DateTimeFormat('nl-BE', { weekday: 'long', timeZone: 'UTC' }).format(new Date(openingsdatum + 'T12:00:00Z'))
+  : '';
+const openingLabel = openingsdatum ? `Open vanaf ${openingWeekdag} ${leesbaar(openingsdatum)}` : '';
+const voorOpening = openingsdatum !== '' && vandaagISO() < openingsdatum;
+---
+<p class={`vandaag ${voorOpening ? 'vandaag--binnenkort' : uren ? '' : 'vandaag--dicht'}`} data-vandaag>
+  <span class="vandaag__bol" aria-hidden="true"></span>
+  <span data-vandaag-tekst>
+    {voorOpening
+      ? <strong>{openingLabel}</strong>
+      : uren
+        ? <><strong>Vandaag open</strong> · {uren}</>
+        : <><strong>Vandaag gesloten</strong> · wachtdienst 1733</>}
+  </span>
+</p>
+
+<script is:inline define:vars={{ dagen, dagnamen, telefoon, telefoonLink, openingsdatum, openingLabel, heeftTelefoon }}>
+  (function () {
+    var el = document.querySelector('[data-vandaag]');
+    if (!el) return;
+    var tekstEl = el.querySelector('[data-vandaag-tekst]');
+
+    // Huidige datum en tijd in Belgische tijd, ongeacht waar de bezoeker is.
+    function nuInBelgie(plusDagen) {
+      var d = new Date(Date.now() + (plusDagen || 0) * 864e5);
+      var p = {};
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit',
+        weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      return {
+        iso: p.year + '-' + p.month + '-' + p.day,
+        dag: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday),
+        minuten: parseInt(p.hour, 10) * 60 + parseInt(p.minute, 10)
+      };
+    }
+
+    // "08:00 – 12:00" -> [480, 720]
+    function blokken(dag) {
+      return (dagen[dag] || []).map(function (b) {
+        var t = b.match(/(\d{1,2})[:.](\d{2})/g) || [];
+        var m = t.map(function (x) { var q = x.split(/[:.]/); return +q[0] * 60 + +q[1]; });
+        return { van: m[0], tot: m[1], tekstVan: t[0], tekstTot: t[1] };
+      }).filter(function (b) { return b.tot > b.van; });
+    }
+
+    // Belgische wettelijke feestdagen, elk jaar automatisch berekend
+    // (zelfde berekening als src/lib/feestdagen.ts).
+    function pasen(y) {
+      var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4,
+          f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+          h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+          l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+      return [Math.floor((h + l - 7 * m + 114) / 31), ((h + l - 7 * m + 114) % 31) + 1];
+    }
+    function isoPlus(y, mo, da, plus) {
+      return new Date(Date.UTC(y, mo - 1, da + plus)).toISOString().slice(0, 10);
+    }
+    function feestdag(iso) {
+      var y = +iso.slice(0, 4), p = pasen(y);
+      return [
+        y + '-01-01', isoPlus(y, p[0], p[1], 1), y + '-05-01', isoPlus(y, p[0], p[1], 39),
+        isoPlus(y, p[0], p[1], 50), y + '-07-21', y + '-08-15', y + '-11-01', y + '-11-11', y + '-12-25'
+      ].indexOf(iso) !== -1;
+    }
+
+    function volgendeOpening() {
+      for (var i = 1; i <= 7; i++) {
+        var d = nuInBelgie(i);
+        var b = blokken(d.dag);
+        if (b.length && !feestdag(d.iso)) {
+          var wanneer = i === 1 ? 'morgen' : dagnamen[d.dag];
+          return wanneer + ' vanaf ' + b[0].tekstVan;
+        }
+      }
+      return null;
+    }
+
+    function toon(open, titel, rest, belLink, beperkt) {
+      el.classList.remove('vandaag--binnenkort');
+      el.classList.toggle('vandaag--dicht', !open && !beperkt);
+      el.classList.toggle('vandaag--beperkt', !!beperkt);
+      tekstEl.textContent = '';
+      var s = document.createElement('strong');
+      s.textContent = titel;
+      tekstEl.appendChild(s);
+      if (belLink) {
+        // Tweede regel: "Dringend? Bel 013 22 86 77" (nummer breekt nooit af)
+        var a = document.createElement('a');
+        a.href = 'tel:' + telefoonLink;
+        a.textContent = telefoon;
+        a.style.whiteSpace = 'nowrap';
+        tekstEl.appendChild(document.createElement('br'));
+        tekstEl.appendChild(document.createTextNode(rest + ' '));
+        tekstEl.appendChild(a);
+      } else if (rest) {
+        tekstEl.appendChild(document.createTextNode(' · ' + rest));
+      }
+    }
+
+    function bijwerken() {
+      var nu = nuInBelgie(0);
+      if (openingsdatum && nu.iso < openingsdatum) {
+        // Praktijk nog niet open: enkel de openingsdatum tonen.
+        el.classList.remove('vandaag--dicht', 'vandaag--beperkt');
+        el.classList.add('vandaag--binnenkort');
+        tekstEl.textContent = '';
+        var s = document.createElement('strong');
+        s.textContent = openingLabel;
+        tekstEl.appendChild(s);
+        return;
+      }
+      var b = blokken(nu.dag);
+      if (feestdag(nu.iso)) {
+        return toon(false, 'Vandaag gesloten (feestdag)', 'wachtdienst 1733');
+      }
+      if (!b.length) {
+        var v = volgendeOpening();
+        return toon(false, 'Vandaag gesloten', v ? 'open ' + v : 'wachtdienst 1733');
+      }
+      for (var i = 0; i < b.length; i++) {
+        if (nu.minuten < b[i].van) {
+          if (i === 0) return toon(false, 'Nog gesloten', 'open om ' + b[i].tekstVan);
+          return toon(false, 'We zijn momenteel op huisbezoek', heeftTelefoon ? 'Dringend? Bel' : null, heeftTelefoon, true);
+        }
+        if (nu.minuten < b[i].tot) {
+          return toon(true, 'Nu open', 'tot ' + b[i].tekstTot);
+        }
+      }
+      var volgende = volgendeOpening();
+      toon(false, 'Nu gesloten', volgende ? 'open ' + volgende : 'wachtdienst 1733');
+    }
+
+    bijwerken();
+    setInterval(bijwerken, 60 * 1000);
+  })();
+</script>
+
+<style>
+  .vandaag { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: max-content; max-width: 100%; margin: 0; background: var(--kleur-wit); border-radius: var(--radius-knop); padding: 14px 22px; display: flex; align-items: center; gap: 12px; font-size: 0.9375rem; box-shadow: 0 6px 24px rgba(38, 32, 30, 0.08); }
+  .vandaag strong { font-weight: 500; }
+  .vandaag a { color: var(--kleur-primair); font-weight: 500; }
+  .vandaag__bol { width: 12px; height: 12px; border-radius: 50%; background: var(--kleur-open); flex: none; }
+  .vandaag--dicht .vandaag__bol { background: var(--kleur-gesloten); }
+  .vandaag--beperkt { border-radius: 24px; }
+  .vandaag--beperkt .vandaag__bol { background: var(--kleur-beperkt); }
+  .vandaag--binnenkort .vandaag__bol { background: var(--kleur-primair); }
+  @media (max-width: 600px) { .vandaag { font-size: 0.875rem; padding: 12px 16px; } }
+</style>

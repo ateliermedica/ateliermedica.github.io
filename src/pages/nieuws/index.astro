@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NieuwsLijst from '../../components/NieuwsLijst.astro';
+import { gepubliceerdNieuws } from '../../lib/praktijkinfo';
+const berichten = await gepubliceerdNieuws();
+---
+<BaseLayout titel="Nieuws" beschrijving="Nieuws en mededelingen van huisartsenpraktijk Atelier Medica.">
+  <section class="paginakop">
+    <div class="container">
+      <h1>Nieuws</h1>
+      <p>Mededelingen en nieuws uit de praktijk.</p>
+    </div>
+  </section>
+  <section class="sectie">
+    <div class="container">
+      <NieuwsLijst berichten={berichten} />
+    </div>
+  </section>
+</BaseLayout>

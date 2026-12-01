@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TeamKaart from '../components/TeamKaart.astro';
+import team from '../data/team.json';
+---
+<BaseLayout titel="Team" beschrijving="Maak kennis met de huisartsen en medewerkers van Atelier Medica.">
+  <section class="paginakop">
+    <div class="container">
+      <h1>Ons team</h1>
+      <p>De huisartsen en medewerkers van de praktijk.</p>
+    </div>
+  </section>
+  <section class="sectie sectie--zacht">
+    <div class="container raster">
+      {team.map((lid) => <TeamKaart lid={lid} uitgebreid />)}
+    </div>
+  </section>
+</BaseLayout>

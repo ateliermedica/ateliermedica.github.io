@@ -1,0 +1,13 @@
+{
+  "intro": "Naast de klassieke huisartsenzorg kan u in de praktijk terecht voor:",
+  "items": [
+    { "naam": "Gynaecologische onderzoeken", "toelichting": "Borstonderzoek, uitstrijkje, verwijderen van een spiraal" },
+    { "naam": "Hartfilmpje (ECG)", "toelichting": "" },
+    { "naam": "Wratjes bevriezen", "toelichting": "" },
+    { "naam": "Manuele therapie", "toelichting": "" },
+    { "naam": "Taping", "toelichting": "" },
+    { "naam": "Vaccinaties", "toelichting": "" },
+    { "naam": "Verwijderen van oorproppen", "toelichting": "" },
+    { "naam": "Palliatieve zorg", "toelichting": "" }
+  ]
+}

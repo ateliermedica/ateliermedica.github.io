@@ -1,0 +1,17 @@
+---
+// Uitleg over afspraken maken, aangepast aan wat er al werkt (zie src/lib/contact.ts).
+import praktijk from '../data/praktijk.json';
+import LinkTekst from './LinkTekst.astro';
+import { heeftAgenda, heeftTelefoon, telefoonVanafTekst } from '../lib/contact';
+
+const manier =
+  heeftAgenda && heeftTelefoon ? 'Plan online wanneer het u past, of bel ons tijdens de openingsuren.'
+  : heeftAgenda ? 'Plan online wanneer het u past.'
+  : heeftTelefoon ? 'Bel ons tijdens de openingsuren.'
+  : '';
+---
+<p>Consultaties gebeuren op afspraak.{manier && ` ${manier}`}</p>
+{!heeftAgenda && <p><LinkTekst tekst={praktijk.afspraakBinnenkortTekst} /></p>}
+{heeftTelefoon && <p>{praktijk.secretariaat}</p>}
+{heeftTelefoon && <p>{praktijk.huisbezoek}</p>}
+{!heeftTelefoon && <p>Telefonisch bereikbaar {telefoonVanafTekst} op {praktijk.telefoon}.</p>}

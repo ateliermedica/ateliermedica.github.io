@@ -1,0 +1,36 @@
+---
+import praktijk from '../data/praktijk.json';
+---
+{praktijk.nieuwePatienten && (
+  <section class="welkom" aria-label="Nieuwe patiënten">
+    <div class="container welkom__inhoud">
+      <span class="welkom__icoon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><path d="M19 8v6M16 11h6" /></svg>
+      </span>
+      <p class="welkom__tekst">
+        <strong>Wij nemen nieuwe patiënten aan</strong>
+        <span>Er is momenteel geen patiëntenstop: u bent van harte welkom bij Atelier Medica.</span>
+      </p>
+      <a href="/praktische-info/#nieuwe-patienten" class="welkom__knop">Zo wordt u patiënt</a>
+    </div>
+  </section>
+)}
+
+<style>
+  .welkom { background: var(--kleur-welkom); color: var(--kleur-wit); }
+  .welkom__inhoud { padding-block: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+  .welkom__icoon {
+    flex: none; width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16); display: grid; place-items: center;
+  }
+  .welkom__tekst { margin: 0; flex: 1 1 320px; display: flex; flex-direction: column; line-height: 1.35; }
+  .welkom__tekst strong { font-family: var(--font-titel); font-weight: 500; font-size: clamp(1.375rem, 2.4vw, 1.75rem); }
+  .welkom__tekst span { font-size: 1rem; opacity: 0.92; }
+  .welkom__knop {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px;
+    border-radius: var(--radius-knop); background: var(--kleur-wit); color: var(--kleur-welkom-donker);
+    font-weight: 500; text-decoration: none; white-space: nowrap;
+  }
+  .welkom__knop:hover { color: var(--kleur-welkom-donker); text-decoration: underline; }
+  .welkom :focus-visible { outline-color: var(--kleur-wit); }
+</style>

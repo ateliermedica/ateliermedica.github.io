@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Wachtdienst from '../components/Wachtdienst.astro';
+import LinkTekst from '../components/LinkTekst.astro';
+import praktijk from '../data/praktijk.json';
+import { heeftAgenda, heeftTelefoon, telefoonVanafTekst } from '../lib/contact';
+---
+<BaseLayout titel="Afspraken en huisbezoeken" beschrijving="Hoe werken afspraken, huisbezoeken, voorschriften en attesten bij huisartsenpraktijk Atelier Medica in Lummen?">
+  <section class="paginakop">
+    <div class="container">
+      <h1>Afspraken en huisbezoeken</h1>
+      <p>Hoe we onze zorg organiseren, zodat iedereen vlot en correct geholpen wordt.</p>
+    </div>
+  </section>
+
+  <section class="sectie">
+    <div class="container werking">
+      <div class="tekst werking__tekst">
+        <h2 id="huisbezoek">Kan ik een huisbezoek aanvragen?</h2>
+        <p>Bij Atelier Medica proberen we patiënten, waar mogelijk, te stimuleren om naar de praktijk te komen. In de praktijk hebben we meer mogelijkheden om een onderzoek grondig uit te voeren en beschikken we over de nodige apparatuur en materialen om u de best mogelijke zorg te bieden.</p>
+        <p>Een huisbezoek neemt bovendien aanzienlijk meer tijd in beslag dan een consultatie in de praktijk. Door consultaties zoveel mogelijk in de praktijk te laten plaatsvinden, kunnen we meer patiënten helpen en onze tijd en middelen zo efficiënt mogelijk inzetten.</p>
+        <p>Natuurlijk begrijpen we dat een verplaatsing niet voor iedereen haalbaar is. Huisbezoeken blijven daarom voorzien voor patiënten die zich echt niet naar de praktijk kunnen verplaatsen, zoals palliatieve patiënten, kwetsbare ouderen of bewoners van een woonzorgcentrum die onvoldoende mobiel zijn.</p>
+        <p><strong>Een huisbezoek aanvragen kan bij voorkeur vóór 11 uur.</strong> De arts die die dag beschikbaar is voor huisbezoeken, komt vervolgens bij u langs.</p>
+
+        <h2 id="voorschriften">Voorschriften, resultaten en attesten</h2>
+        <p>Voor voorschriften, het bespreken van onderzoeksresultaten en het aanvragen of bespreken van attesten vragen we u om steeds een korte afspraak in de praktijk te maken.</p>
+        <p>Onze artsen voorzien hiervoor dagelijks korte tijdsloten, zodat we deze vragen op een efficiënte manier kunnen behandelen en tegelijk voldoende tijd kunnen vrijhouden voor patiënten met een medische zorgvraag.</p>
+        {heeftAgenda
+          ? <p>De beschikbare momenten vindt u <a href={praktijk.afspraakUrl}>online</a> terug. U kan hiervoor ook altijd contact opnemen met onze secretaresse, die u verder helpt bij het inplannen van een geschikt moment.</p>
+          : <p>U kan hiervoor contact opnemen met onze secretaresse, die u verder helpt bij het inplannen van een geschikt moment.</p>}
+
+        {heeftAgenda && (
+          <>
+            <h2 id="geen-tijdslot">Geen geschikt tijdstip gevonden?</h2>
+            <p>Vindt u in onze online agenda geen geschikt tijdstip? Neem dan gerust contact op met onze secretaresse.</p>
+            <p>We voorzien dagelijks een aantal tijdsloten voor dringende zorgvragen. Deze afspraken worden bewust niet allemaal online vrijgegeven, zodat we voldoende ruimte behouden om patiënten met een dringende medische vraag nog dezelfde dag te kunnen helpen.</p>
+            <p>Onze secretaresse bekijkt samen met u wat er nodig is en zoekt, in overleg met de arts, naar een passend moment.</p>
+          </>
+        )}
+      </div>
+
+      <aside class="kaart werking__contact" aria-label="Contact">
+        <h2>Contact</h2>
+        {heeftTelefoon
+          ? <p class="werking__tel"><a href={`tel:${praktijk.telefoonLink}`}>{praktijk.telefoon}</a></p>
+          : <p class="werking__tel">{praktijk.telefoon}</p>}
+        {heeftTelefoon
+          ? <p>{praktijk.secretariaat}</p>
+          : <p>Telefonisch bereikbaar {telefoonVanafTekst}.</p>}
+        {!heeftAgenda && <p><LinkTekst tekst={praktijk.afspraakBinnenkortTekst} /></p>}
+        {heeftAgenda && <a href={praktijk.afspraakUrl} class="knop knop--vol">Naar online afspraken</a>}
+      </aside>
+    </div>
+  </section>
+
+  <Wachtdienst />
+</BaseLayout>
+
+<style>
+  .werking { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 64px; }
+  .werking__tekst { flex: 2 1 460px; min-width: 0; }
+  .werking__tekst h2:first-child { margin-top: 0; }
+  .werking__tekst h2 { scroll-margin-top: 24px; }
+  .werking__contact { flex: 1 1 260px; min-width: 0; position: sticky; top: 24px; }
+  .werking__tel { font-family: var(--font-titel); font-size: 1.75rem; margin-bottom: 10px !important; }
+  .werking__tel a { text-decoration: none; }
+  .werking__contact .knop { justify-content: center; margin-top: 8px; }
+</style>

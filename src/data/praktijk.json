@@ -1,0 +1,23 @@
+{
+  "naam": "Atelier Medica",
+  "openingsdatum": "2027-01-04",
+  "gemeente": "Lummen",
+  "straat": "Kerkstraat 5.1.1",
+  "postcode": "3560",
+  "telefoon": "013 22 86 77",
+  "telefoonLink": "+3213228677",
+  "telefoonVanaf": "2027-01-04",
+  "email": "info@ateliermedica.be",
+  "afspraakUrl": "",
+  "afspraakBinnenkortTekst": "Binnenkort kan u hier een afspraak maken. Tot dan bereikt u ons via {email}.",
+  "routeUrl": "https://www.google.com/maps/dir/?api=1&destination=Kerkstraat+5,+3560+Lummen",
+  "intro": "Wij zijn een team van drie gemotiveerde huisartsen en een secretaresse, die samen geloven in kwalitatieve, wetenschappelijk onderbouwde en persoonlijke zorg.",
+  "secretariaat": "Onze secretaresse is elke voormiddag en op maandag- en dinsdagavond telefonisch bereikbaar.",
+  "nieuwePatienten": true,
+  "nieuwePatientenTekst": "Nieuwe patiënten zijn van harte welkom. Stuur een mail naar {email}.",
+  "patientenstopTekst": "Momenteel nemen wij tijdelijk geen nieuwe patiënten aan. Wie al patiënt is bij ons, blijft uiteraard welkom.",
+  "bereikbaarheid": "Gratis parking aan de kerk of op het gemeenteplein.",
+  "huisbezoek": "Huisbezoek nodig? Bel liefst vóór 11 uur.",
+  "foto": "",
+  "fotoAlt": "[Beschrijving van de foto, bv. de wachtzaal van de praktijk]"
+}

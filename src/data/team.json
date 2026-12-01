@@ -1,0 +1,42 @@
+[
+  {
+    "naam": "Dr. Brian Curtis",
+    "functie": "Huisarts",
+    "profielpagina": true,
+    "conventie": "Geconventioneerd",
+    "foto": "/images/team/briancurtis.jpg",
+    "over": "",
+    "bio": [],
+    "aandachtsgebieden": ["Algemene huisartsgeneeskunde", "Manuele therapie", "Sportgeneeskunde", "Pediatrie"]
+  },
+  {
+    "naam": "Dr. Emilie Empsen",
+    "functie": "Huisarts",
+    "profielpagina": true,
+    "conventie": "Geconventioneerd",
+    "foto": "/images/team/emilieempsen.jpg",
+    "over": "",
+    "bio": [],
+    "aandachtsgebieden": ["Algemene huisartsgeneeskunde", "Gynaecologie", "Pediatrie"]
+  },
+  {
+    "naam": "Dr. Camille Fryns",
+    "functie": "Huisarts",
+    "profielpagina": true,
+    "conventie": "Geconventioneerd",
+    "foto": "",
+    "over": "",
+    "bio": [],
+    "aandachtsgebieden": ["Algemene huisartsgeneeskunde", "Dermatologie"]
+  },
+  {
+    "naam": "Vanessa",
+    "functie": "Secretaresse",
+    "profielpagina": false,
+    "conventie": "",
+    "foto": "",
+    "over": "",
+    "bio": [],
+    "aandachtsgebieden": []
+  }
+]

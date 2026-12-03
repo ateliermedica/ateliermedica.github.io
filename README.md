@@ -74,6 +74,19 @@ In `src/data/praktijk.json`:
   het nummer niet-klikbaar op de site met "vanaf maandag 4 januari 2027"; vanaf die dag (na de
   nachtelijke build) wordt het een gewoon, klikbaar nummer. Leeg (`""`) = het nummer werkt al.
 
+### Bezoekersstatistieken
+
+De site gebruikt Cloudflare Web Analytics (gratis, zonder cookies, geen cookiebanner nodig).
+De cijfers bekijk je op dash.cloudflare.com → zoek "Web Analytics" → ateliermedica.be.
+
+In `src/data/praktijk.json`:
+- `"statistieken"`: `true` = meten aan, `false` = uit (het script verdwijnt en de
+  privacyverklaring past zich vanzelf aan).
+- `"cloudflareToken"`: het token uit het Cloudflare-dashboard.
+
+Het script wordt enkel geladen in de gepubliceerde site, niet tijdens `npm run dev`.
+Er worden enkel paginabezoeken geteld, geen kliks op knoppen.
+
 ### Nieuwe patiënten
 
 In `src/data/praktijk.json`: `"nieuwePatienten": true` toont de balk "Wij nemen nieuwe

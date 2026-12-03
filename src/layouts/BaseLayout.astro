@@ -16,6 +16,13 @@ interface Props {
 const { titel, beschrijving = `Huisartsenpraktijk ${praktijk.naam} in ${praktijk.gemeente}. Openingsuren, afspraken, team en praktische info.` } = Astro.props;
 const volledigeTitel = titel ? `${titel} · ${praktijk.naam}` : `${praktijk.naam} · Huisartsenpraktijk ${praktijk.gemeente}`;
 const canoniek = new URL(Astro.url.pathname, Astro.site);
+
+// Bezoekersstatistieken via Cloudflare Web Analytics (zonder cookies).
+// Enkel in de gepubliceerde site, niet tijdens `npm run dev`.
+// Uitzetten: "statistieken": false in src/data/praktijk.json.
+const cloudflareToken = (praktijk.cloudflareToken ?? '').trim();
+const statistieken = import.meta.env.PROD && praktijk.statistieken === true && cloudflareToken !== '';
+const beacon = JSON.stringify({ token: cloudflareToken });
 ---
 <!doctype html>
 <html lang="nl-BE">
@@ -40,5 +47,8 @@ const canoniek = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    {statistieken && (
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={beacon}></script>
+    )}
   </body>
 </html>

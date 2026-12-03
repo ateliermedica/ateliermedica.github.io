@@ -18,6 +18,8 @@
   "patientenstopTekst": "Momenteel nemen wij tijdelijk geen nieuwe patiënten aan. Wie al patiënt is bij ons, blijft uiteraard welkom.",
   "bereikbaarheid": "Gratis parking aan de kerk of op het gemeenteplein.",
   "huisbezoek": "Huisbezoek nodig? Bel liefst vóór 11 uur.",
+  "statistieken": true,
+  "cloudflareToken": "1a097d895bb947778910d7dd9f550be7",
   "foto": "",
   "fotoAlt": "[Beschrijving van de foto, bv. de wachtzaal van de praktijk]"
 }

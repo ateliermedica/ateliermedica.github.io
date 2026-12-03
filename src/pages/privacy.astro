@@ -9,16 +9,24 @@ import { heeftAgenda } from '../lib/contact';
   </section>
   <section class="sectie">
     <div class="container tekst">
-      <p>Deze privacyverklaring gaat over het gebruik van deze website. Laatst bijgewerkt: november 2026.</p>
+      <p>Deze privacyverklaring gaat over het gebruik van deze website. Laatst bijgewerkt: december 2026.</p>
 
       <h2>Wie is verantwoordelijk?</h2>
       <p>Huisartsenpraktijk {praktijk.naam}, {praktijk.straat}, {praktijk.postcode} {praktijk.gemeente}. U bereikt ons via <a href={`mailto:${praktijk.email}`}>{praktijk.email}</a>.</p>
 
       <h2>Welke gegevens verzamelt deze website?</h2>
-      <p>Deze website bevat geen formulieren en vraagt u geen persoonsgegevens. Er worden geen cookies geplaatst en er worden geen bezoekersstatistieken bijgehouden. De lettertypes worden vanaf onze eigen website geladen, niet via een externe dienst.</p>
+      <p>Deze website bevat geen formulieren en vraagt u geen persoonsgegevens. Er worden geen cookies geplaatst{praktijk.statistieken ? '.' : ' en er worden geen bezoekersstatistieken bijgehouden.'} De lettertypes worden vanaf onze eigen website geladen, niet via een externe dienst.</p>
 
       <h2>Hosting</h2>
       <p>De website wordt gehost door GitHub Pages (GitHub, Inc.). Zoals bij elke website ontvangt de server technische gegevens van uw bezoek, waaronder uw IP-adres. GitHub gebruikt die gegevens enkel om de website beschikbaar en veilig te houden. Wij hebben geen toegang tot die gegevens en gebruiken ze niet.</p>
+
+      {praktijk.statistieken && (
+        <>
+          <h2>Bezoekersstatistieken</h2>
+          <p>Om te weten hoe de website gebruikt wordt, houden we anonieme bezoekersstatistieken bij met Cloudflare Web Analytics (Cloudflare, Inc.). Daarbij worden geen cookies gebruikt en worden bezoekers niet individueel gevolgd. Wij zien enkel opgetelde cijfers, zoals het aantal bezoeken per pagina, via welke weg bezoekers op de website komen (bijvoorbeeld via een zoekmachine) en het type toestel.</p>
+          <p>Cloudflare is een Amerikaans bedrijf. Daardoor kunnen technische gegevens van uw bezoek, zoals uw IP-adres, ook in de Verenigde Staten verwerkt worden.</p>
+        </>
+      )}
 
       <h2>E-mail</h2>
       <p>Wanneer u ons mailt, bijvoorbeeld om patiënt te worden, gebruiken we uw gegevens enkel om uw vraag te beantwoorden. Vermeld in uw e-mail geen medische informatie: die bespreken we liever persoonlijk.</p>

@@ -24,8 +24,10 @@ import { heeftAgenda } from '../lib/contact';
       <div class="kaart">
         <h2>Afspraak en huisbezoek</h2>
         <AfspraakTekst />
-        <p><a href="/afspraken/">Hoe werken afspraken en huisbezoeken?</a></p>
-        {heeftAgenda && <a href={praktijk.afspraakUrl} class="kaart__link">Naar online afspraken</a>}
+        <div class="kaart__links">
+          {heeftAgenda && <a href={praktijk.afspraakUrl}>Naar online afspraken</a>}
+          <a href="/afspraken/">Meer over afspraken en huisbezoeken</a>
+        </div>
       </div>
       <div class="kaart">
         <h2>Adres en bereikbaarheid</h2>
@@ -33,6 +35,12 @@ import { heeftAgenda } from '../lib/contact';
         <p>{praktijk.bereikbaarheid}</p>
         <a href={praktijk.routeUrl} class="kaart__link">Routebeschrijving</a>
       </div>
+      {praktijk.bestaandePatienten && (
+        <div class="kaart" id="bestaande-patienten">
+          <h2>{praktijk.bestaandePatientenTitel}</h2>
+          <p>{praktijk.bestaandePatientenTekst}</p>
+        </div>
+      )}
       <div class="kaart" id="nieuwe-patienten">
         <h2>Nieuwe patiënten</h2>
         {praktijk.nieuwePatienten

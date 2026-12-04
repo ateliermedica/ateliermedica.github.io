@@ -8,6 +8,7 @@ import Aanbod from '../components/Aanbod.astro';
 import Logo from '../components/Logo.astro';
 import VandaagStatus from '../components/VandaagStatus.astro';
 import AfspraakTekst from '../components/AfspraakTekst.astro';
+import BestaandePatienten from '../components/BestaandePatienten.astro';
 import praktijk from '../data/praktijk.json';
 import team from '../data/team.json';
 import { gepubliceerdNieuws } from '../lib/praktijkinfo';
@@ -63,6 +64,9 @@ const nieuws = (await gepubliceerdNieuws()).slice(0, 3);
   </section>
 
   <section class="sectie">
+    <div class="container">
+      <BestaandePatienten />
+    </div>
     <div class="container raster">
       <div class="kaart">
         <h2>Openingsuren</h2>
@@ -71,8 +75,10 @@ const nieuws = (await gepubliceerdNieuws()).slice(0, 3);
       <div class="kaart">
         <h2>Afspraak maken</h2>
         <AfspraakTekst />
-        <p><a href="/afspraken/">Hoe werken afspraken en huisbezoeken?</a></p>
-        {heeftAgenda && <a href={praktijk.afspraakUrl} class="kaart__link">Naar online afspraken</a>}
+        <div class="kaart__links">
+          {heeftAgenda && <a href={praktijk.afspraakUrl}>Naar online afspraken</a>}
+          <a href="/afspraken/">Meer over afspraken en huisbezoeken</a>
+        </div>
       </div>
       <div class="kaart">
         <h2>Adres</h2>

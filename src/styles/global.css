@@ -101,12 +101,13 @@ h1, h2, h3 {
 .kaart h2, .kaart h3 { font-size: 1.625rem; margin-bottom: 18px; }
 .kaart p { margin: 0 0 14px; }
 .kaart__link { margin-top: auto; padding-top: 8px; font-weight: 500; }
+/* Meerdere links onderaan een kaart: samen tegen de onderrand. */
+.kaart__links { margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-weight: 500; }
 
 /* Openingsuren-tabel */
 .uren { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; font-size: 1rem; margin: 0; }
 .uren dt { color: var(--kleur-label); }
 .uren dd { margin: 0; }
-.uren__vandaag { font-weight: 500; }
 
 /* Lopende tekst (nieuws, privacy) */
 .tekst { max-width: 42rem; }

@@ -1,0 +1,34 @@
+---
+// Geruststelling voor wie al patiënt is bij een van de artsen.
+// Tekst aanpassen of uitzetten: "bestaandePatienten..." in src/data/praktijk.json.
+import praktijk from '../data/praktijk.json';
+---
+{praktijk.bestaandePatienten && (
+  <div class="bestaand">
+    <span class="bestaand__icoon" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><path d="M16 11.5l2 2 4-4" /></svg>
+    </span>
+    <div>
+      <h2 class="bestaand__titel">{praktijk.bestaandePatientenTitel}</h2>
+      <p class="bestaand__tekst">{praktijk.bestaandePatientenTekst}</p>
+    </div>
+  </div>
+)}
+
+<style>
+  .bestaand {
+    display: flex; align-items: flex-start; gap: 20px;
+    margin-bottom: 40px; padding: 28px 32px;
+    background: var(--kleur-vlak); border-radius: 20px;
+  }
+  .bestaand__icoon {
+    flex: none; width: 52px; height: 52px; border-radius: 50%;
+    background: var(--kleur-wit); color: var(--kleur-primair);
+    display: grid; place-items: center;
+  }
+  .bestaand__titel { margin: 0 0 6px; font-size: clamp(1.375rem, 2.4vw, 1.75rem); }
+  .bestaand__tekst { margin: 0; max-width: 46rem; font-size: 1.0625rem; color: var(--kleur-tekst-zacht); }
+  @media (max-width: 600px) {
+    .bestaand { flex-direction: column; gap: 14px; padding: 24px; }
+  }
+</style>

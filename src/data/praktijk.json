@@ -8,7 +8,7 @@
   "telefoonLink": "+3213228677",
   "telefoonVanaf": "2027-01-04",
   "email": "info@ateliermedica.be",
-  "afspraakUrl": "",
+  "afspraakUrl": "https://calendar.helena.care/nl/atelier-medica",
   "afspraakBinnenkortTekst": "Binnenkort kan u hier een afspraak maken. Tot dan bereikt u ons via {email}.",
   "routeUrl": "https://www.google.com/maps/dir/?api=1&destination=Kerkstraat+5,+3560+Lummen",
   "intro": "Wij zijn een team van drie gemotiveerde huisartsen en een secretaresse, die samen geloven in kwalitatieve, wetenschappelijk onderbouwde en persoonlijke zorg.",
